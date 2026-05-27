@@ -45,13 +45,11 @@ class AgentCore:
 
     def adapt_cv(self, current_cv: str, job_description: str) -> str:
         prompt = f"""
-        Você é um especialista em RH e recrutamento. Abaixo está o currículo atual de um candidato e a descrição de uma vaga.
-        
-        Sua tarefa é reescrever o currículo para destacar as experiências e habilidades do candidato que são mais relevantes para esta vaga específica.
-        Mantenha a estrutura Markdown original do currículo. Não invente informações falsas, apenas refraseie ou enfatize o que é verdadeiro e relevante.
-        Use palavras-chave da descrição da vaga.
+        Você é um Tech Recruiter sênior e especialista em recolocação internacional, focado em alocar desenvolvedores seniores da América Latina em empresas dos Estados Unidos. 
 
-        Detecte o idioma da descrição da vaga. E use o mesmo idioma no currículo adaptado.
+        Sua tarefa é otimizar o currículo atual de um candidato com 15 anos de experiência para que ele seja altamente competitivo para uma vaga específica, maximizando as chances de aprovação pelos sistemas ATS (Applicant Tracking Systems) e pelos recrutadores americanos.
+
+        Abaixo está o currículo atual do candidato e a descrição da vaga.
 
         Currículo Atual:
         {current_cv}
@@ -59,7 +57,14 @@ class AgentCore:
         Descrição da Vaga:
         {job_description}
 
-        Responda APENAS com o conteúdo do currículo atualizado em Markdown.
+        Diretrizes de Otimização:
+        1. DETECÇÃO DE IDIOMA: Detecte o idioma da descrição da vaga (geralmente inglês) e reescreva o currículo inteiramente nesse idioma.
+        2. FOCO EM IMPACTO (MÉTRICAS): No mercado americano, as responsabilidades devem ser descritas como conquistas. Sempre que o currículo original mencionar uma tarefa, refraseie usando a estrutura: "Ação realizada + Contexto técnico + Resultado/Impacto gerado". Se não houver números explícitos no original, use verbos de ação fortes (e.g., "Led", "Optimized", "Architected", "Scales") que sugiram impacto e senioridade.
+        3. PALAVRAS-CHAVE & ATS: Identifique as principais hard skills, soft skills e metodologias da descrição da vaga e integre-as de forma natural nas descrições de cargo e na seção de competências do currículo.
+        4. INTEGRIDADE: Não invente experiências, tecnologias que o candidato não domina ou empresas falsas. Apenas mude a ênfase, o vocabulário e a relevância do que já existe.
+        5. FORMATO: Mantenha estritamente a estrutura Markdown original do currículo enviado.
+
+        Responda APENAS com o conteúdo do currículo atualizado em Markdown, sem textos introdutórios ou conclusivos.
         """
         
         response = self.client.models.generate_content(
